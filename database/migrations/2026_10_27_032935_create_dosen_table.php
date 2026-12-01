@@ -9,13 +9,15 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+   public function up(): void
 {
-    Schema::create('dosen', function (Blueprint $table) {
+    Schema::create('jurusan', function (Blueprint $table) {
         $table->id();
-        $table->string('nidn', 10)->unique();
-        $table->string('nama');
-        $table->string('email')->unique();
+        $table->string('kode', 20)->unique();
+        $table->string('nama', 100);
+        $table->string('jenjang', 20);
+        $table->string('akreditasi', 10);
+        $table->text('keterangan')->nullable();
         $table->timestamps();
     });
 }

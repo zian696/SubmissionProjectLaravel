@@ -46,6 +46,10 @@
 <th>No</th>
 <th>Kode</th>
 <th>Nama Jurusan</th>
+<th>Jenjang</th>
+<th>Akreditasi</th>
+<th>Keterangan</th>
+<th>aksi</th>
 </tr>
 </thead>
 <tbody>
@@ -53,8 +57,18 @@
 <tr>
 <td>{{ $loop->iteration }}</td>
 <td>{{ $jurusan->kode }}</td>
-<td>{{ $jurusan->nama }}</td>
+<td>{{ $jurusan->nama }}</td>  
+<td>{{ $jurusan->jenjang }}</td>
+<td>{{ $jurusan->akreditasi }}</td>
+<td>{{ $jurusan->keterangan }}</td>
+<td>
+<a href="{{ route('jurusan.edit',
+$jurusan->id) }}">
+Ubah
+</a>
+</td>
 </tr>
+
 @empty
 <tr>
 <td colspan="3">Belum ada data jurusan.</td>
